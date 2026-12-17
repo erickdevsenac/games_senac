@@ -1,0 +1,8 @@
+{
+  "name": "games-senac",
+  "private": true,
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --check js/main.js && node --test tools/check.test.mjs"
+  }
+}
