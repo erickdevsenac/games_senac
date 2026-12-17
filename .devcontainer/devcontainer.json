@@ -1,0 +1,8 @@
+{
+  "name": "Senac Games",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "remoteUser": "node",
+  "postCreateCommand": "npm install -g opencode-ai@1.19.6 && opencode --version",
+  "forwardPorts": [8080],
+  "portsAttributes": {"8080": {"label": "Portal Senac Games", "onAutoForward": "notify"}}
+}
