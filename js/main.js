@@ -1,7 +1,7 @@
 // Dados de demonstração. Manter os mesmos IDs nos módulos 02 e 03.
 const jogos = [
-  {id: 'memoria', nome: 'Memória de Natal', categoria: 'natal'},
-  {id: 'calculo', nome: 'Cálculo rápido', categoria: 'educacao'}
+  {id: 'memoria', nome: 'Memória de Natal', categoria: 'natal', capa: 'assets/img/capa-memoria.svg', descricao: 'Encontre os pares de imagens natalinas antes que o tempo acabe.'},
+  {id: 'calculo', nome: 'Cálculo rápido', categoria: 'educacao', capa: 'assets/img/capa-calculo.svg', descricao: 'Resolva operações de matemática o mais rápido possível.'}
 ];
 
 const menu = document.querySelector('#menu');
@@ -38,17 +38,51 @@ if (document.querySelector('#nome-jogo')) {
 const lista = document.querySelector('#lista-jogos');
 if (lista) {
   const categoria = params.get('categoria');
-  for (const item of jogos.filter(j => !categoria || j.categoria === categoria)) {
-    const linha = document.createElement('div');
-    linha.className = 'acoes';
-    for (const [pagina, texto] of [['jogo',item.nome], ['jogar','Jogar']]) {
-      const link = document.createElement('a');
-      link.href = pagina + '.html?id=' + item.id;
-      link.textContent = texto;
-      if (pagina === 'jogar') link.setAttribute('aria-label', 'Jogar ' + item.nome);
-      linha.append(link);
-    }
-    lista.append(linha);
+  const filtrados = jogos.filter(j => !categoria || j.categoria === categoria);
+  for (const item of filtrados) {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.setAttribute('aria-label', item.nome);
+
+    const capaLink = document.createElement('a');
+    capaLink.href = 'jogo.html?id=' + item.id;
+    const imagem = document.createElement('img');
+    imagem.className = 'card__capa';
+    imagem.src = item.capa;
+    imagem.alt = 'Capa do jogo ' + item.nome;
+    imagem.loading = 'lazy';
+    imagem.decoding = 'async';
+    capaLink.append(imagem);
+    card.append(capaLink);
+
+    const conteudo = document.createElement('div');
+    conteudo.className = 'card__conteudo';
+
+    const rotuloCategoria = document.createElement('span');
+    rotuloCategoria.className = 'card__categoria';
+    rotuloCategoria.textContent = item.categoria;
+    conteudo.append(rotuloCategoria);
+
+    const linkNome = document.createElement('a');
+    linkNome.href = 'jogo.html?id=' + item.id;
+    linkNome.className = 'card__nome';
+    linkNome.textContent = item.nome;
+    conteudo.append(linkNome);
+
+    const paragrafo = document.createElement('p');
+    paragrafo.className = 'card__descricao';
+    paragrafo.textContent = item.descricao;
+    conteudo.append(paragrafo);
+
+    const jogar = document.createElement('a');
+    jogar.className = 'botao card__jogar';
+    jogar.href = 'jogar.html?id=' + item.id;
+    jogar.setAttribute('aria-label', 'Jogar ' + item.nome);
+    jogar.textContent = 'Jogar';
+    conteudo.append(jogar);
+
+    card.append(conteudo);
+    lista.append(card);
   }
-  if (!lista.children.length) lista.textContent = 'Nenhum jogo nesta categoria.';
+  if (!filtrados.length) lista.textContent = 'Nenhum jogo nesta categoria.';
 }
