@@ -1,1 +1,29 @@
 /* Módulo 01 • Estilos específicos de home. Use as variáveis de tokens.css. */
+
+.hero { position: relative; background: var(--azul); color: var(--papel); border-radius: var(--raio); padding: var(--espaco-medio); margin-bottom: var(--espaco); overflow: hidden; }
+.hero .conteudo { position: relative; z-index: 1; max-width: 58ch; }
+.hero h2 { font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: clamp(1.75rem, 5vw, 2.75rem); line-height: 1.15; margin: 0 0 0.75rem; }
+.hero p { font-size: clamp(1rem, 2.5vw, 1.25rem); margin: 0 0 1.5rem; }
+.hero .botao { background: var(--laranja); color: var(--azul); }
+.hero .botao.outline { background: var(--papel); border: 2px solid var(--azul); color: var(--azul); }
+
+section { margin-bottom: var(--espaco-medio); }
+
+.grid { display: grid; grid-template-columns: 1fr; gap: var(--espaco); margin-bottom: var(--espaco); }
+@media (min-width: 40rem) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+.titulo-secao { font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: clamp(1.25rem, 3vw, 1.75rem); line-height: 1.2; margin: 0 0 1rem; text-align: center; }
+
+.card { background: var(--papel); border-radius: var(--raio); padding: var(--espaco); display: flex; flex-direction: column; gap: 0.75rem; text-decoration: none; color: inherit; min-height: 26rem; }
+.capa { width: 100%; height: 12rem; background: var(--fundo); border-radius: calc(var(--raio) * 0.6); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: var(--azul); flex-shrink: 0; }
+.card h3 { font-family: var(--fonte-texto); font-weight: var(--peso-nav); font-size: 1.15rem; margin: 0; }
+.card .categoria { font-family: var(--fonte-texto); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--texto-nav); flex-shrink: 0; }
+.card p { font-family: var(--fonte-texto); font-size: 0.95rem; margin: 0; flex: 1; line-height: 1.45; }
+.card .botao { margin-top: auto; width: fit-content; flex-shrink: 0; }
+
+.destaque { display: grid; gap: var(--espaco); align-items: center; margin-bottom: var(--espaco-medio); }
+@media (min-width: 48rem) { .destaque { grid-template-columns: 1fr 1fr; } }
+.destaque .capa-imagem { width: 100%; height: 18rem; background: var(--fundo); border-radius: var(--raio); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: var(--azul); flex-shrink: 0; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }

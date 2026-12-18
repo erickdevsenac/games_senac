@@ -1,6 +1,6 @@
 /* 01 • Base de trabalho. Preservar foco e navegação por teclado. */
 * { box-sizing: border-box; }
-body { margin: 0; color: var(--azul); background: var(--fundo); font: 1rem/1.55 system-ui, sans-serif; }
+body { margin: 0; color: var(--azul); background: var(--fundo); font: var(--tamanho-nav)/1.55 var(--fonte-texto); }
 header, footer { background: var(--papel); }
 .wrap { max-width: 68rem; margin: auto; padding: var(--espaco); }
 header .wrap, nav, .acoes { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
@@ -8,13 +8,14 @@ header .wrap { justify-content: space-between; }
 a { color: inherit; }
 a, button { display: inline-flex; align-items: center; min-height: 44px; }
 button, .botao { font: inherit; font-weight: 700; border: none; padding: .65rem 1rem; border-radius: var(--raio); background: var(--laranja); color: var(--azul); cursor: pointer; text-decoration: none; }
-:focus-visible { outline: 3px solid #6438ca; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
 [aria-current] { font-weight: 750; text-decoration-thickness: 3px; }
-.marca { font-weight: 900; text-decoration: none; font-size: 1.3rem; }
+.marca { font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); text-decoration: none; font-size: var(--tamanho-titulo); }
 main { min-height: 70vh; }
 section { background: var(--papel); border-radius: var(--raio); padding: clamp(1rem,5vw,4rem); margin: 2rem 0; }
 h1 { font-size: clamp(2rem,6vw,4.5rem); line-height: 1.1; margin: .5em 0; }
 p { max-width: 58ch; }
 nav { width: 100%; flex-direction: column; align-items: start; }
+nav a { font-size: var(--tamanho-nav); font-weight: var(--peso-nav); color: var(--texto-nav); }
 [hidden] { display: none; }
 @media (min-width: 56rem) { nav { flex-direction: row; width: auto; } }

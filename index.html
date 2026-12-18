@@ -25,12 +25,66 @@
     </div>
   </header>
   <main class="wrap">
-    <!-- Módulo 01 • Substitua esta seção pelo frame correspondente. -->
-    <section>
-      <strong>Módulo 01 · Início</strong>
-      <h1>Aprender, brincar, descobrir e criar novas oportunidades!</h1>
-      <p>Aqui entram o banner, os destaques, os jogos populares e os recentes.</p>
-      <a class="botao" href="galeria.html">Explorar jogos</a> <a href="cursos.html">Conhecer cursos</a>
+    <section class="hero">
+      <div class="conteudo">
+        <span class="sr-only">Destaque do portal</span>
+        <h2>Aprender, brincar, descobrir e criar novas oportunidades!</h2>
+        <p>Jogos educativos gratuitos para crianças, jovens e famílias de Ponta Porã. Sem cadastro, sem login.</p>
+        <a class="botao" href="galeria.html">Explorar jogos</a>
+        <a href="cursos.html" class="botao outline">Conhecer cursos</a>
+      </div>
+    </section>
+
+    <section aria-label="Destaques">
+      <h2 class="titulo-secao">Destaques</h2>
+      <div class="destaque">
+        <div>
+          <h3>Cursos Senac Ponta Porã</h3>
+          <p>Conheça os cursos presenciais e a distância nas áreas de tecnologia, jogos e criação digital.</p>
+          <a href="cursos.html" class="botao">Saiba mais</a>
+        </div>
+        <div class="capa-imagem" aria-hidden="true">Imagem do destaque</div>
+      </div>
+    </section>
+
+    <section aria-label="Jogos populares">
+      <h2 class="titulo-secao">Jogos populares</h2>
+      <div class="grid" id="jogos-populares">
+        <a class="card" href="jogo.html?id=memoria" aria-label="Detalhes do jogo Memória de Natal">
+          <div class="capa" aria-hidden="true">Memória de Natal</div>
+          <h3>Memória de Natal</h3>
+          <span class="categoria">natal</span>
+          <p>Desafie a memória com figuras natalinas.</p>
+          <span class="botao" role="button" aria-label="Jogar Memória de Natal">Jogar</span>
+        </a>
+        <a class="card" href="jogo.html?id=calculo" aria-label="Detalhes do jogo Cálculo rápido">
+          <div class="capa" aria-hidden="true">Cálculo rápido</div>
+          <h3>Cálculo rápido</h3>
+          <span class="categoria">educacao</span>
+          <p>Resolva contas matemáticas rápido.</p>
+          <span class="botao" role="button" aria-label="Jogar Cálculo rápido">Jogar</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-label="Jogos recentes">
+      <h2 class="titulo-secao">Jogos recentes</h2>
+      <div class="grid" id="jogos-recentes">
+        <a class="card" href="jogo.html?id=calculo" aria-label="Detalhes do jogo Cálculo rápido">
+          <div class="capa" aria-hidden="true">Cálculo rápido</div>
+          <h3>Cálculo rápido</h3>
+          <span class="categoria">educacao</span>
+          <p>Resolva contas matemáticas rápido.</p>
+          <span class="botao" role="button" aria-label="Jogar Cálculo rápido">Jogar</span>
+        </a>
+        <a class="card" href="jogo.html?id=memoria" aria-label="Detalhes do jogo Memória de Natal">
+          <div class="capa" aria-hidden="true">Memória de Natal</div>
+          <h3>Memória de Natal</h3>
+          <span class="categoria">natal</span>
+          <p>Desafie a memória com figuras natalinas.</p>
+          <span class="botao" role="button" aria-label="Jogar Memória de Natal">Jogar</span>
+        </a>
+      </div>
     </section>
   </main>
   <footer><div class="wrap">Senac Ponta Porã · Protótipo em desenvolvimento</div></footer>
