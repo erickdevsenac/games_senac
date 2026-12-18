@@ -1,9 +1,34 @@
-/* 01 • Valores provisórios. Substituir pelos tokens conferidos no Figma. */
+/* 01 • Tokens conferidos no frame Cabeçalho (Figma). */
 :root {
-  --azul: #103960;
-  --laranja: #ffb547;
+  /* Cores */
+  --branco: #ffffff;
+  --papel: #ffffff;
   --fundo: #f4f8fc;
-  --papel: #fff;
+  --azul: #092b55;
+  --azul-ativo: #00559b;
+  --azul-claro: #ecf5fc;
+  --texto-nav: #425c70;
+  --laranja: #ffb547;
+  --verde-bg: #e6f7eb;
+  --verde-texto: #166145;
+  --divisor: #dee8f0;
+  --foco: #6438ca;
+
+  /* Tipografia */
+  --fonte-titulo: Nunito, system-ui, sans-serif;
+  --fonte-texto: Inter, system-ui, sans-serif;
+  --tamanho-titulo: 23px;
+  --tamanho-nav: 15px;
+  --tamanho-destaque: 13px;
+  --peso-titulo: 900;
+  --peso-nav: 600;
+
+  /* Espaçamentos */
   --espaco: 1rem;
-  --raio: 1rem;
+  --espaco-pequeno: 0.5rem;
+  --espaco-medio: 1.5rem;
+  --raio: 10px;
+  --raio-grande: 22px;
+  --item-spacing: 12px;
+  --nav-spacing: 34px;
 }

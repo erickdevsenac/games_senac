@@ -35,20 +35,35 @@ if (document.querySelector('#nome-jogo')) {
     jogar.hidden = false;
   }
 }
+function cardJogo(item) {
+  const card = document.createElement('a');
+  card.className = 'card';
+  card.href = 'jogo.html?id=' + item.id;
+  card.ariaLabel = 'Detalhes do jogo ' + item.nome;
+  card.innerHTML =
+    '<div class="capa" aria-hidden="true">' + item.nome + '</div>' +
+    '<h3>' + item.nome + '</h3>' +
+    '<span class="categoria">' + item.categoria + '</span>' +
+    '<p>Descrição curta do jogo ' + item.nome + '.</p>' +
+    '<span class="botao" role="button" aria-label="Jogar ' + item.nome + '">Jogar</span>';
+  card.querySelector('.botao').addEventListener('click', function (evt) {
+    evt.preventDefault();
+    location.href = 'jogar.html?id=' + item.id;
+  });
+  return card;
+}
+
+function renderJogos(seletor, itens) {
+  const container = document.querySelector(seletor);
+  if (!container) return;
+  container.innerHTML = '';
+  for (const item of itens) container.appendChild(cardJogo(item));
+  if (!itens.length) container.textContent = 'Nenhum jogo nesta lista.';
+}
+
 const lista = document.querySelector('#lista-jogos');
 if (lista) {
   const categoria = params.get('categoria');
-  for (const item of jogos.filter(j => !categoria || j.categoria === categoria)) {
-    const linha = document.createElement('div');
-    linha.className = 'acoes';
-    for (const [pagina, texto] of [['jogo',item.nome], ['jogar','Jogar']]) {
-      const link = document.createElement('a');
-      link.href = pagina + '.html?id=' + item.id;
-      link.textContent = texto;
-      if (pagina === 'jogar') link.setAttribute('aria-label', 'Jogar ' + item.nome);
-      linha.append(link);
-    }
-    lista.append(linha);
-  }
-  if (!lista.children.length) lista.textContent = 'Nenhum jogo nesta categoria.';
+  const filtrados = jogos.filter(j => !categoria || j.categoria === categoria);
+  renderJogos('#lista-jogos', filtrados);
 }
